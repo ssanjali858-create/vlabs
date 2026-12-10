@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carry Skip Adder | Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="p-0 vlabs-page d-flex flex-column justify-content-between">
+  <!-- Official Virtual Labs Sticky Top Header -->
+  <header class="vlabs-header sticky-top bg-white">
+    <div class="vlabs-header-bar">
+      <button type="button" id="sidebar-toggle" class="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#aim" class="vlabs-brand" data-nav="aim">
+        <img
+          src="logo.jpg"
+          alt="Virtual Labs — An MoE Govt of India Initiative"
+          class="vlabs-logo-img"
+        />
+      </a>
+
+      <div class="header-right">
+        <div class="rating-stars" id="rating-stars" aria-label="Rate this experiment">
+          <button type="button" class="star-icon" data-star="1" aria-label="1 star">&#9733;</button>
+          <button type="button" class="star-icon" data-star="2" aria-label="2 stars">&#9733;</button>
+          <button type="button" class="star-icon" data-star="3" aria-label="3 stars">&#9733;</button>
+          <button type="button" class="star-icon" data-star="4" aria-label="4 stars">&#9734;</button>
+          <button type="button" class="star-icon" data-star="5" aria-label="5 stars">&#9734;</button>
+        </div>
+        <button type="button" id="rate-me-btn" class="vlabs-pill-btn">Rate Me</button>
+        <button type="button" id="report-bug-btn" class="vlabs-pill-btn">Report a Bug</button>
+      </div>
+    </div>
+    <div class="vlabs-header-rule"></div>
+  </header>
+
+  <!-- Mobile Navigation Modal (opens on small screens when hamburger button is pressed) -->
+  <div class="mobile-nav-backdrop d-none" id="mobileNavModal" role="dialog" aria-modal="true" aria-label="Experiment Menu">
+    <div class="mobile-nav-card">
+      <div class="mobile-nav-top">
+        <img src="logo.jpg" alt="Virtual Labs" class="mobile-modal-logo" />
+        <button type="button" id="mobile-modal-close" class="mobile-modal-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><button type="button" class="mobile-nav-link active" data-target="aim">Aim</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="theory">Theory</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="pretest">Pretest</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="procedure">Procedure</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="simulation">Simulation</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="posttest">Posttest</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="references">References</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="contributors">Contributors</button></li>
+        <li><button type="button" class="mobile-nav-link" data-target="feedback">Feedback</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Page Container -->
+  <div class="container-fluid flex-fill d-flex flex-column vlabs-page-main" id="vlabs-page-main">
+    <!-- Breadcrumb Row -->
+    <div class="vlabs-breadcrumb-row">
+      <a href="#aim" data-nav="aim">Computer Science and Engineering</a>
+      <span>&gt;</span>
+      <a href="#aim" data-nav="aim">Computer Organisation and Architecture Lab</a>
+      <span>&gt;</span>
+      <a href="#aim" data-nav="aim">Experiments</a>
+      <span id="crumb-sep" class="d-none">&gt;</span>
+      <span id="crumb-active" class="crumb-active"></span>
+    </div>
+
+    <!-- Sidebar + Page Content Row -->
+    <div class="vlabs-workspace-row" id="vlabs-workspace-row">
+      <nav class="nav flex-column sidebar nav-menu" id="menu" aria-label="Experiment navigation">
+        <button type="button" class="sidebar-link active" data-target="aim">Aim</button>
+        <button type="button" class="sidebar-link" data-target="theory">Theory</button>
+        <button type="button" class="sidebar-link" data-target="pretest">Pretest</button>
+        <button type="button" class="sidebar-link" data-target="procedure">Procedure</button>
+        <button type="button" class="sidebar-link" data-target="simulation">Simulation</button>
+        <button type="button" class="sidebar-link" data-target="posttest">Posttest</button>
+        <button type="button" class="sidebar-link" data-target="references">References</button>
+        <button type="button" class="sidebar-link" data-target="contributors">Contributors</button>
+        <button type="button" class="sidebar-link" data-target="feedback">Feedback</button>
+      </nav>
+
+      <main class="vlabs-page-content px-5 pb-4 flex-grow-1 markdown-body">
+        <div class="text-center fix-spacing">
+          <h2 id="carry-skip-adder">Carry Skip Adder</h2>
+        </div>
+
+        <!-- AIM -->
+        <section id="aim" class="vlabs-section active">
+          <h3 id="objective-of-carry-skip-adder" class="underlined-sub">Objective of Carry Skip Adder:</h3>
+
+          <ol>
+            <li>
+              Understanding the behavior of a carry-skip (carry-bypass) adder and how partitioning full-adder
+              stages into blocks reduces carry propagation delay compared to a ripple-carry adder
+            </li>
+            <li>
+              Computing per-bit propagate ($P_i = A_i \oplus B_i$) and generate ($G_i = A_i \cdot B_i$) signals,
+              forming block propagate ($P_{\text{block}} = P_i \cdot P_{i+1} \cdots P_j$), and observing how a skip
+              multiplexer routes incoming carries around blocks
+            </li>
+            <li>
+              Analyzing uniform and variable block sizes, identifying worst-case input patterns, and comparing
+              delay against ripple-carry and carry-select adders:
+            </li>
+          </ol>
+
+          <ul>
+            <li>It lowers worst-case carry delay from $O(N)$ toward $O(\sqrt{N})$ without duplicating full-adder chains</li>
+            <li>It allows stepping through both uniform and variable block partitions bit by bit and block by block</li>
+            <li>It highlights when the block skip path is active ($P_{\text{block}} = 1$) versus inactive ($P_{\text{block}} = 0$)</li>
+            <li>It provides a timing comparison with ripple-carry and carry-select adders</li>
+          </ul>
+        </section>
+
+        <!-- THEORY -->
+        <section id="theory" class="vlabs-section">
+          <h3 class="underlined-sub">Theory of Carry Skip (Carry-Bypass) Adder:</h3>
+
+          <h4>1. Why We Need a Carry Skip Adder</h4>
+          <p>
+            In a basic <strong>Ripple-Carry Adder (RCA)</strong>, a carry bit can travel step by step from the first
+            bit to the last bit. For wider adders, waiting for this carry to ripple through every bit takes more time.
+          </p>
+          <p>
+            A <strong>Carry Skip Adder</strong> speeds this up by grouping bits into blocks and letting a carry skip
+            across a whole block when possible.
+          </p>
+
+          <h4>2. Propagate ($P_i$) and Generate ($G_i$) Signals</h4>
+          <p>
+            For each bit $i$ with inputs $A_i$ and $B_i$:
+          </p>
+          <ul>
+            <li><strong>Propagate ($P_i = A_i \oplus B_i$):</strong> Equals <code>1</code> when $A_i$ and $B_i$ are different; passes an incoming carry forward.</li>
+            <li><strong>Generate ($G_i = A_i \cdot B_i$):</strong> Equals <code>1</code> when both $A_i$ and $B_i$ are <code>1</code>; creates a new carry.</li>
+          </ul>
+
+          <h4>3. Block Propagate ($P_{\text{block}}$) and Skip Multiplexer</h4>
+          <p>
+            For a block from bit $i$ to bit $j$, the <strong>block propagate</strong> signal is:
+          </p>
+          <div class="math-box">
+            $$P_{\text{block}} = P_i \cdot P_{i+1} \cdots P_j$$
+          </div>
+          <ul>
+            <li><strong>Skip Path Active ($P_{\text{block}} = 1$):</strong> Every bit in the block can pass a carry, so the 2:1 multiplexer sends the incoming carry straight around the block.</li>
+            <li><strong>Skip Path Inactive ($P_{\text{block}} = 0$):</strong> At least one bit does not propagate, so the multiplexer uses the carry from inside the block.</li>
+          </ul>
+
+          <figure class="vlabs-figure">
+            <svg viewBox="0 0 700 210" width="100%" role="img" aria-label="Carry skip block diagram with skip multiplexer">
+              <defs>
+                <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                </marker>
+                <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+                </marker>
+              </defs>
+
+              <rect x="65" y="16" width="510" height="178" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5,4" />
+              <text x="80" y="34" font-size="11.5" font-weight="600" fill="#475569">One Block (Bits i .. j)</text>
+
+              <!-- Incoming C_in -->
+              <line x1="16" y1="106" x2="54" y2="106" stroke="#1d4ed8" stroke-width="2.2" />
+              <text x="12" y="96" font-size="11.5" font-weight="700" fill="#1d4ed8">C_in</text>
+
+              <!-- Skip wire -->
+              <polyline points="54,106 54,56 472,56 472,92 492,92" fill="none" stroke="#ea580c" stroke-width="2.3" stroke-dasharray="6,3" marker-end="url(#arrOrange)" />
+              <text x="265" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">Skip Path (when P_block = 1)</text>
+
+              <!-- Ripple block -->
+              <line x1="54" y1="106" x2="108" y2="106" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+              <rect x="112" y="82" width="290" height="48" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+              <text x="257" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Full Adders (Internal Ripple Carry)</text>
+              <polyline points="402,106 472,106 472,122 492,122" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+
+              <!-- P_block AND gate -->
+              <rect x="200" y="152" width="114" height="30" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" />
+              <text x="257" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">P_block = Π P_k</text>
+              <polyline points="314,167 518,167 518,132" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrBlue)" />
+
+              <!-- 2:1 Mux -->
+              <polygon points="494,78 542,92 542,122 494,136" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+              <text x="518" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">MUX</text>
+
+              <!-- Outgoing C_out -->
+              <line x1="542" y1="107" x2="622" y2="107" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arrBlue)" />
+              <text x="630" y="111" font-size="11.5" font-weight="700" fill="#1d4ed8">C_out</text>
+            </svg>
+            <figcaption>Fig. 1: A carry-skip block with a 2:1 multiplexer choosing between the skip path and internal ripple.</figcaption>
+          </figure>
+
+          <h4>4. Uniform vs. Variable Block Sizes &amp; Worst-Case Input</h4>
+          <p>
+            The lab lets you test <strong>uniform blocks</strong> (equal block sizes) and <strong>variable blocks</strong>
+            (different block sizes, such as <code>1 + 3 + 3 + 1</code>). The <strong>worst-case input</strong> forces a
+            carry across the longest chain of ripple and skip stages.
+          </p>
+
+          <figure class="vlabs-figure">
+            <svg viewBox="0 0 700 120" width="100%" role="img" aria-label="Flowchart of block skip decision">
+              <rect x="20" y="34" width="160" height="46" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+              <text x="100" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Find P_i for block</text>
+              <text x="100" y="70" text-anchor="middle" font-size="10.5" fill="#334155">P_block = P_i · ... · P_j</text>
+
+              <polygon points="275,24 345,57 275,90 205,57" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8" />
+              <text x="275" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">P_block = 1?</text>
+
+              <line x1="180" y1="57" x2="205" y2="57" stroke="#334155" stroke-width="2" />
+
+              <rect x="385" y="14" width="295" height="34" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6" />
+              <text x="532" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Yes → Skip Path ACTIVE (C_out = C_in via MUX)</text>
+
+              <rect x="385" y="64" width="295" height="34" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6" />
+              <text x="532" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">No → Skip Path INACTIVE (Internal Ripple C_out)</text>
+
+              <line x1="345" y1="50" x2="385" y2="31" stroke="#15803d" stroke-width="1.8" />
+              <line x1="345" y1="64" x2="385" y2="81" stroke="#c2410c" stroke-width="1.8" />
+            </svg>
+            <figcaption>Fig. 2: Simple decision flow for each block in a Carry Skip Adder.</figcaption>
+          </figure>
+
+          <h4>5. Quick Comparison with Other Adders</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Adder</th>
+                <th>Worst-Case Delay</th>
+                <th>Hardware Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ripple-Carry Adder</td>
+                <td>$O(N)$</td>
+                <td>Lowest</td>
+              </tr>
+              <tr>
+                <td>Carry-Skip Adder</td>
+                <td>$O(\sqrt{N})$</td>
+                <td>Low (adds AND + Mux per block)</td>
+              </tr>
+              <tr>
+                <td>Carry-Select Adder</td>
+                <td>$O(\sqrt{N})$</td>
+                <td>High (duplicates adder blocks)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- PRETEST -->
+        <section id="pretest" class="vlabs-section">
+          <h3 class="underlined-sub">Pretest:</h3>
+          <p>Attempt these 5 questions before running the simulation to check your basics.</p>
+          <div id="pretest-container"></div>
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="procedure" class="vlabs-section">
+          <h3 class="underlined-sub">Procedure</h3>
+          <p>
+            If you are using a Carry Skip Adder simulator for the first time, follow these steps slowly from top to
+            bottom so you can see how signals move through each block:
+          </p>
+
+          <ol>
+            <li>
+              <strong>Open the Simulation Tab:</strong> Click <strong>Simulation</strong> in the left menu (or tap the
+              top-left menu icon on smaller screens).
+            </li>
+            <li>
+              <strong>Pick Bit Width and Block Layout:</strong> Choose how many bits your adder has (for example, 4-bit
+              or 8-bit). Then select:
+              <ul>
+                <li><strong>Uniform blocks:</strong> Every block has the same number of bits (such as four 2-bit blocks in an 8-bit adder).</li>
+                <li><strong>Variable blocks:</strong> Blocks have different sizes (such as <code>1 + 3 + 3 + 1</code> in an 8-bit adder) so edge and middle delays are balanced.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Check or Edit Gate Delays:</strong> Look at the delay values given for bit logic, internal ripple,
+              block AND gate, and skip multiplexer. You can keep the defaults on your first run and change them later
+              to see how timing responds.
+            </li>
+            <li>
+              <strong>Enter Inputs A, B, and C<sub>in</sub>:</strong> Type your two numbers (<strong>A</strong> and
+              <strong>B</strong>) and choose whether initial carry-in (<strong>C<sub>in</sub></strong>) starts at
+              <code>0</code> or <code>1</code>. Try a case where bits differ ($A_i \ne B_i$) in a block so you can see
+              propagate bits turn into <code>1</code>.
+            </li>
+            <li>
+              <strong>Step Through One Stage at a Time:</strong> Use the step/next control instead of jumping straight
+              to the end:
+              <ul>
+                <li><strong>Step 1 (Bit P &amp; G):</strong> Check each bit's Propagate ($P_i = A_i \oplus B_i$) and Generate ($G_i = A_i \cdot B_i$).</li>
+                <li><strong>Step 2 (Block Propagate &amp; Skip Status):</strong> For each block, check $P_{\text{block}} = P_i \cdot P_{i+1} \cdots P_j$. If $P_{\text{block}} = 1$, the <strong>Skip Path is ACTIVE</strong> (the mux bypasses internal ripple). If $P_{\text{block}} = 0$, the <strong>Skip Path is INACTIVE</strong> (carry ripples through the block's full adders).</li>
+                <li><strong>Step 3 (Carry &amp; Sum):</strong> Watch how each block's carry-out feeds the next block and how the final sum and total delay accumulate.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Test the Worst-Case Input &amp; Compare Adders:</strong> Click the button to load the
+              <strong>worst-case input pattern</strong> for your current block setup. Record the Carry-Skip delay and
+              compare it against the <strong>Ripple-Carry</strong> and <strong>Carry-Select</strong> adder delays shown in
+              the comparison output.
+            </li>
+          </ol>
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="simulation" class="vlabs-section">
+          <h3 class="underlined-sub">Simulation:</h3>
+          <div id="simulator-container">
+            <div class="sim-placeholder-box">
+              <p><strong>Simulator Container:</strong> <code>#simulator-container</code></p>
+              <p>Interactive Carry Skip Adder simulation mounts here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- POSTTEST -->
+        <section id="posttest" class="vlabs-section">
+          <h3 class="underlined-sub">Posttest:</h3>
+          <p>Complete these 5 questions after running the simulation to verify what you learned.</p>
+          <div id="posttest-container"></div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="references" class="vlabs-section">
+          <h3 class="underlined-sub">References:</h3>
+          <ol>
+            <li>M. Morris Mano, <em>Digital Logic and Computer Design</em>, Pearson Education.</li>
+            <li>N. H. E. Weste and D. M. Harris, <em>CMOS VLSI Design</em>, Addison-Wesley.</li>
+            <li>B. Parhami, <em>Computer Arithmetic: Algorithms and Hardware Designs</em>, Oxford University Press.</li>
+            <li>Virtual Labs — <a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">www.vlab.co.in</a>.</li>
+          </ol>
+        </section>
+
+        <!-- CONTRIBUTORS -->
+        <section id="contributors" class="vlabs-section">
+          <h3 class="underlined-sub">Contributors:</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>S.No.</th>
+                <th>Contributor</th>
+                <th>Institute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Ananya</td>
+                <td>Dayalbagh Educational Institute</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Anjali</td>
+                <td>Dayalbagh Educational Institute</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" class="vlabs-section">
+          <h3 class="underlined-sub">Feedback:</h3>
+          <p>Submit your feedback or report an issue for this experiment.</p>
+          <form id="vlab-feedback-form" class="vlabs-feedback-form">
+            <div class="form-field">
+              <label for="fb-name">Name</label>
+              <input id="fb-name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="fb-email">Email (optional)</label>
+              <input id="fb-email" type="email" placeholder="Your email" />
+            </div>
+            <div class="form-field">
+              <label for="fb-comments">Feedback / Comments</label>
+              <textarea id="fb-comments" rows="4" placeholder="Enter your feedback..." required></textarea>
+            </div>
+            <button type="submit" class="vlabs-pill-btn">Submit Feedback</button>
+            <div id="fb-status" class="fb-status" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Bug Button (matches small-screen reference) -->
+  <button type="button" id="floating-bug-btn" class="floating-bug-fab" aria-label="Report a Bug" title="Report a Bug">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
+      <path d="M19 8h-1.81a5.985 5.985 0 0 0-1.82-1.96L16.7 4.7l-1.41-1.41-1.69 1.69A5.95 5.95 0 0 0 12 4.5c-.55 0-1.08.08-1.6.22L8.71 3.03 7.3 4.44l1.33 1.33A5.985 5.985 0 0 0 6.81 8H5v2h1.09c-.05.33-.09.66-.09 1v1H5v2h1v1c0 .34.04.67.09 1H5v2h1.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H19v-2h-1.09c.05-.33.09-.66.09-1v-1h1v-2h-1v-1c0-.34-.04-.67-.09-1H19V8zm-6 8h-2v-2h2v2zm0-4h-2V9h2v3z"/>
+    </svg>
+  </button>
+
+  <!-- Dark Footer -->
+  <footer class="vlabs-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Community Links</h4>
+        <ul>
+          <li><a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">Virtual Labs</a></li>
+          <li><a href="https://coa-iitkgp.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">COA Lab Reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Digital Logic &amp; Computer Architecture Lab</p>
+        <p>Carry Skip Adder Module</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <p>Virtual Labs — CSE</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="vlab-content.js"></script>
+</body>
+</html>
